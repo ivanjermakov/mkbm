@@ -1,0 +1,14 @@
+services:
+  mkbm:
+    container_name: mkbm
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: "host"
+    volumes:
+      - ./database.db:/database.db:rw
+    environment:
+      - MKBM_DIST=dist
+      - MKBM_PORT=3005
+    restart: unless-stopped
+
