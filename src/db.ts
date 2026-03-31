@@ -30,7 +30,6 @@ export const initDb = async (): Promise<Database> => {
         }
     })
     db.on('close', () => debug('db close'))
-    await db.exec(sql`pragma journal_mode = WAL`)
 
     await db.run(sql`create table if not exists Bookmark (
         url      TEXT     UNIQUE NOT NULL,

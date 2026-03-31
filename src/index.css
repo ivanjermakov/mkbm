@@ -140,6 +140,7 @@ select {
         }
     }
 
-    table {
+    table, tr, td {
+        white-space: nowrap;
     }
 }
